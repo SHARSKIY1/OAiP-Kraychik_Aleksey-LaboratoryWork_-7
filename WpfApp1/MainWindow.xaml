@@ -1,0 +1,57 @@
+﻿<Window x:Class="WpfApp1.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp1"
+        mc:Ignorable="d"
+        Title="Window1" Height="450" Width="800">
+    <Grid>
+        <StackPanel HorizontalAlignment="Left" Margin="10">
+            <Button Content="Нарисовать эллипс" Click="EllBut_Click"/>
+            <Button Content="Нарисисовать прямоугольник" Margin="0,10,0,0" Click="RectBut_Click"/>
+            <Button Content="Нарисовать круг" Margin="0,10,0,0" Click="CircleBut_Click"/>
+            <Button Content="Нарисовать квадрат" Margin="0,10,0,0" Click="SquareBut_Click"/>
+            <TextBlock Text="Введите координату X" Margin="0,10,0,0"/>
+            <TextBox x:Name="XCoord" Margin="0,2,0,0"/>
+            <TextBlock Text="Ввведите координату Y" Margin="0,2,0,0"/>
+            <TextBox x:Name="YCoord" Margin="0,2,0,0"/>
+            <TextBlock Text="Введите высоту" Margin="0,2,0,0"/>
+            <TextBox x:Name="Height" Margin="0,2,0,0"/>
+            <TextBlock Text="Введите длину" Margin="0,2,0,0"/>
+            <TextBox x:Name="Width" Margin="0,2,0,0"/>
+        </StackPanel>
+        <StackPanel HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="10">
+            <Button Content="Рисовать Многоугольник" Click="Pol_Click"/>
+            <Button Content="Очистить Рисунок" Margin="0,10,0,0" Click="Clear_Click"/>
+        </StackPanel>
+        <Grid HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="10,0,0,70" Height="72" RenderTransformOrigin="0.5,0.5" Width="143">
+            <Grid.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform ScaleY="-1"/>
+                    <SkewTransform/>
+                    <RotateTransform/>
+                    <TranslateTransform/>
+                </TransformGroup>
+            </Grid.RenderTransform>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <Button Content="⬆" Grid.ColumnSpan="2" Margin="54,0,54,10" Click="Down_Click"/>
+            <Button Content="⬅" Margin="10,0,26,23" Height="26" VerticalAlignment="Bottom" Grid.RowSpan="2" Click="Left_Click"/>
+            <Button Content="⬇" Grid.ColumnSpan="2" Margin="54,0,54,10" Grid.Row="1" Click="Up_Click" Height="26" VerticalAlignment="Bottom"/>
+            <Button Content="⮕" Margin="26,23,10,23" Grid.Column="1" Grid.RowSpan="2" Click="Right_Click"/>
+        </Grid>
+        <Canvas Background="Gray" Margin="200,0,130,0" x:Name="MyPict"/>
+        <StackPanel HorizontalAlignment="Right" Margin="10">
+            <TextBlock Text="Введите множитель"/>
+            <TextBox x:Name="Scaler" Margin="10"/>
+            <Button Content="Применить" Margin="0,2,0,0" Click="Scale_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
